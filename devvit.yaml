@@ -1,0 +1,7 @@
+name: sayitintherapy
+version: 0.0.1
+
+permissions:
+  http:
+    domains:
+      - generativelanguage.googleapis.com
