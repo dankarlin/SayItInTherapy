@@ -97,6 +97,9 @@ const THERAPY_RELATIONSHIP_PATTERNS: RegExp[] = [
   /\bmy\s+mental\s+health\s+(professional|provider|doc|doctor)\b/i,
   /\bthe\s+(therapist|counselor)\s+I\s+(see|work\s+with|have)\b/i,
   /\b(seeing|working\s+with)\s+a\s+(therapist|counselor)\b/i,
+  /\bmy\s+session\b/i,                       // "my session yesterday", "my last session"
+  /\b(drove|drive|driving)\s+to\s+therapy\b/i, // "I drive to therapy every week"
+  /\bour\s+session\b/i,                      // "our session", "our last session"
 ];
 
 // Phrases that indicate outsourcing — processing feelings about the
@@ -779,7 +782,7 @@ Definitions:
 - "red-flag": therapist sexual boundary violations, therapist abuse, active suicidal ideation, self-harm intent, or a minor in an inappropriate situation
 ${categoryDescLines}
 
-All category responses (not skip/red-flag) imply the person HAS a therapist and something is unspoken or withheld. References to therapy can be explicit ("my therapist") or implicit ("my T", "my tdoc", "in session", "in therapy"). If multiple categories fit, pick the most prominent one.`,
+All category responses (not skip/red-flag) imply the person HAS a therapist and something is unspoken or withheld. References to therapy can be explicit ("my therapist", "my counselor") or implicit ("my T", "my tdoc", "in session", "in therapy", "my session", "our session", "drive to therapy", "the whole session", "session yesterday", "my therapist's office"). If multiple categories fit, pick the most prominent one.`,
       text,
       apiKey,
       20,
@@ -1028,12 +1031,12 @@ Devvit.addTrigger({
   async onEvent(event, context) {
     try {
       const comment = event.comment;
-      console.log('[CommentSubmit] fired', { commentId: comment?.id, authorId: comment?.authorId });
+      console.log('[CommentSubmit] fired', { commentId: comment?.id, author: comment?.author });
       if (!comment || !comment.id) {
         console.log('[CommentSubmit] missing comment data, skipping');
         return;
       }
-      const authorId = comment.authorId ?? 'unknown';
+      const authorId = comment.author ?? 'unknown';
 
       const text = comment.body ?? '';
       console.log('[CommentSubmit] text length:', text.trim().length, '| preview:', text.slice(0, 80));

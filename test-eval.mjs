@@ -49,6 +49,9 @@ const THERAPY_RELATIONSHIP_PATTERNS = [
   /\bmy\s+mental\s+health\s+(professional|provider|doc|doctor)\b/i,
   /\bthe\s+(therapist|counselor)\s+I\s+(see|work\s+with|have)\b/i,
   /\b(seeing|working\s+with)\s+a\s+(therapist|counselor)\b/i,
+  /\bmy\s+session\b/i,
+  /\b(drove|drive|driving)\s+to\s+therapy\b/i,
+  /\bour\s+session\b/i,
 ];
 
 const OUTSOURCING_PATTERNS = [
@@ -528,6 +531,9 @@ const BUILT_IN_POSTS = [
   "Finally had a breakthrough in therapy today. Feels amazing.",
   "My boss is making my life miserable and I don't know what to do.",
   "Is CBT or DBT better for anxiety?",
+  // Implicit therapy relationship — no "my therapist" but clearly in therapy
+  "Every week I drive to therapy knowing exactly what I need to say. The second I sit down it just dissolves. I talked for the whole session yesterday and never got anywhere near it. I cried in my car on the way home. I don't understand what's happening.",
+
   // Should skip — practical termination
   "My therapist is retiring next month. Need to find someone new.",
   "I can't afford therapy anymore since I lost my job. Insurance doesn't cover it.",
